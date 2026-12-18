@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Place Your Bid | BIDNEPAL</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="../index.html" class="logo">BID<span>NEPAL</span></a>
+      <p>Your Daily Business Spotlight</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="hero">
+      <h1>Place Your Bid</h1>
+      <p>Afno business lai aajako spotlight ma puryaunuhos.</p>
+    </section>
+
+    <section class="card">
+      <h2>Payment QR</h2>
+      <p>Talako QR scan garera payment garnuhos.</p>
+
+      <div class="qr-container">
+        <img
+          src="../assets/images/qr.png"
+          alt="BIDNEPAL Payment QR"
+          style="width:220px; max-width:100%; display:block; margin:20px auto;"
+        >
+      </div>
+
+      <p class="muted">Payment garnu agadi amount ramrari check garnuhos.</p>
+    </section>
+
+    <section class="card">
+      <h2>Bid Details</h2>
+
+      <form id="bid-form">
+
+        <label for="display-name">Tapai ko naam</label>
+        <input
+          type="text"
+          id="display-name"
+          placeholder="Tapai ko naam"
+          required
+        >
+
+        <label for="business-name">Business / Brand Name</label>
+        <input
+          type="text"
+          id="business-name"
+          placeholder="Business ko naam"
+          required
+        >
+
+        <label for="website">Website URL</label>
+        <input
+          type="url"
+          id="website"
+          placeholder="https://example.com"
+          required
+        >
+
+        <label for="bid-amount">Bid Amount (Rs.)</label>
+        <input
+          type="number"
+          id="bid-amount"
+          min="1"
+          placeholder="Example: 517"
+          required
+        >
+
+        <label for="payer-name">Payment gareko naam</label>
+        <input
+          type="text"
+          id="payer-name"
+          placeholder="Wallet / Bank ma dekhine naam"
+          required
+        >
+
+        <label for="transaction-id">Transaction ID</label>
+        <input
+          type="text"
+          id="transaction-id"
+          placeholder="Transaction ID"
+          required
+        >
+
+        <label for="payment-proof">Payment Screenshot</label>
+        <input
+          type="file"
+          id="payment-proof"
+          accept="image/*"
+          required
+        >
+
+        <p class="muted">
+          Screenshot WhatsApp khulepachi manually attach garnuhos.
+        </p>
+
+        <button type="submit" class="btn btn-primary">
+          WhatsApp ma Bid Pathaunuhos
+        </button>
+
+      </form>
+    </section>
+
+    <section class="card">
+      <h3>Important Information</h3>
+      <ul>
+        <li>Payment verify bhayepachi matra bid confirm huncha.</li>
+        <li>Leaderboard ma Business / Brand Name matra dekhincha.</li>
+        <li>Personal details public dekhaine chaina.</li>
+        <li>Payment screenshot WhatsApp ma attach garnu parchha.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="../index.html">Home</a>
+    <a href="bid.html">Bid</a>
+    <a href="hall-of-fame.html">Winners</a>
+    <a href="rules.html">Rules</a>
+  </nav>
+
+  <script>
+    document.getElementById("bid-form").addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const displayName = document.getElementById("display-name").value;
+      const businessName = document.getElementById("business-name").value;
+      const website = document.getElementById("website").value;
+      const amount = document.getElementById("bid-amount").value;
+      const payerName = document.getElementById("payer-name").value;
+      const transactionId = document.getElementById("transaction-id").value;
+
+      const message =
+        "BIDNEPAL - New Bid\n\n" +
+        "Name: " + displayName + "\n" +
+        "Business: " + businessName + "\n" +
+        "Website: " + website + "\n" +
+        "Bid: Rs. " + amount + "\n" +
+        "Payer Name: " + payerName + "\n" +
+        "Transaction ID: " + transactionId + "\n\n" +
+        "Payment screenshot maile attach gareko chu.";
+
+      const whatsappNumber = "977XXXXXXXXXX";
+
+      window.open(
+        "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message),
+        "_blank"
+      );
+    });
+  </script>
+
+</body>
+</html>
