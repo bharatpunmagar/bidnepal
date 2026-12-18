@@ -27,13 +27,11 @@
       <h2>Payment QR</h2>
       <p>Talako QR scan garera payment garnuhos.</p>
 
-      <div class="qr-container">
-        <img
-          src="../assets/images/qr.png"
-          alt="BIDNEPAL Payment QR"
-          style="width:220px;max-width:100%;display:block;margin:20px auto;"
-        >
-      </div>
+      <img
+        src="../assets/images/qr.jpg"
+        alt="BIDNEPAL Payment QR"
+        style="width:220px;max-width:100%;display:block;margin:20px auto;"
+      >
 
       <p class="muted">Payment garnu agadi amount check garnuhos.</p>
     </section>
@@ -44,28 +42,28 @@
       <form id="bid-form">
 
         <label for="display-name">Tapai ko naam</label>
-        <input type="text" id="display-name" placeholder="Tapai ko naam" required>
+        <input type="text" id="display-name" required>
 
         <label for="business-name">Business / Brand Name</label>
-        <input type="text" id="business-name" placeholder="Business ko naam" required>
+        <input type="text" id="business-name" required>
 
         <label for="website">Website URL</label>
         <input type="url" id="website" placeholder="https://example.com" required>
 
         <label for="bid-amount">Bid Amount (Rs.)</label>
-        <input type="number" id="bid-amount" min="1" placeholder="Example: 517" required>
+        <input type="number" id="bid-amount" min="1" required>
 
         <label for="payer-name">Payment gareko naam</label>
-        <input type="text" id="payer-name" placeholder="Wallet / Bank ma dekhine naam" required>
+        <input type="text" id="payer-name" required>
 
         <label for="transaction-id">Transaction ID</label>
-        <input type="text" id="transaction-id" placeholder="Transaction ID" required>
+        <input type="text" id="transaction-id" required>
 
         <label for="payment-proof">Payment Screenshot</label>
         <input type="file" id="payment-proof" accept="image/*" required>
 
         <p class="muted">
-          WhatsApp khulepachi payment screenshot manually attach garnuhos.
+          WhatsApp khulepachi screenshot manually attach garnuhos.
         </p>
 
         <button type="submit" class="btn btn-primary">
@@ -81,7 +79,7 @@
         <li>Payment verify bhayepachi matra bid confirm huncha.</li>
         <li>Leaderboard ma Business / Brand Name matra dekhincha.</li>
         <li>Personal details public dekhaine chaina.</li>
-        <li>Payment screenshot WhatsApp ma attach garnu parchha.</li>
+        <li>Payment screenshot WhatsApp ma attach garnuparcha.</li>
       </ul>
     </section>
 
@@ -112,8 +110,7 @@
         "Website: " + website + "\n" +
         "Bid: Rs. " + amount + "\n" +
         "Payer Name: " + payerName + "\n" +
-        "Transaction ID: " + transactionId + "\n\n" +
-        "Payment screenshot maile attach gareko chu.";
+        "Transaction ID: " + transactionId;
 
       const whatsappNumber = "9779704227689";
 
