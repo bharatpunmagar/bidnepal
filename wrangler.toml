@@ -1,9 +1,9 @@
 
-name = "bidnepal-api"
+name = "bidnepal"
 main = "worker/index.js"
 compatibility_date = "2026-12-18"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "bidnepal-db"
-database_id = "YOUR_DATABASE_ID"
+database_id = "d50a45aa-7228-4fc0-98bf-cf9ef28ce7e9"
