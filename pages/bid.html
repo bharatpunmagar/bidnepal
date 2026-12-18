@@ -31,11 +31,11 @@
         <img
           src="../assets/images/qr.png"
           alt="BIDNEPAL Payment QR"
-          style="width:220px; max-width:100%; display:block; margin:20px auto;"
+          style="width:220px;max-width:100%;display:block;margin:20px auto;"
         >
       </div>
 
-      <p class="muted">Payment garnu agadi amount ramrari check garnuhos.</p>
+      <p class="muted">Payment garnu agadi amount check garnuhos.</p>
     </section>
 
     <section class="card">
@@ -44,64 +44,28 @@
       <form id="bid-form">
 
         <label for="display-name">Tapai ko naam</label>
-        <input
-          type="text"
-          id="display-name"
-          placeholder="Tapai ko naam"
-          required
-        >
+        <input type="text" id="display-name" placeholder="Tapai ko naam" required>
 
         <label for="business-name">Business / Brand Name</label>
-        <input
-          type="text"
-          id="business-name"
-          placeholder="Business ko naam"
-          required
-        >
+        <input type="text" id="business-name" placeholder="Business ko naam" required>
 
         <label for="website">Website URL</label>
-        <input
-          type="url"
-          id="website"
-          placeholder="https://example.com"
-          required
-        >
+        <input type="url" id="website" placeholder="https://example.com" required>
 
         <label for="bid-amount">Bid Amount (Rs.)</label>
-        <input
-          type="number"
-          id="bid-amount"
-          min="1"
-          placeholder="Example: 517"
-          required
-        >
+        <input type="number" id="bid-amount" min="1" placeholder="Example: 517" required>
 
         <label for="payer-name">Payment gareko naam</label>
-        <input
-          type="text"
-          id="payer-name"
-          placeholder="Wallet / Bank ma dekhine naam"
-          required
-        >
+        <input type="text" id="payer-name" placeholder="Wallet / Bank ma dekhine naam" required>
 
         <label for="transaction-id">Transaction ID</label>
-        <input
-          type="text"
-          id="transaction-id"
-          placeholder="Transaction ID"
-          required
-        >
+        <input type="text" id="transaction-id" placeholder="Transaction ID" required>
 
         <label for="payment-proof">Payment Screenshot</label>
-        <input
-          type="file"
-          id="payment-proof"
-          accept="image/*"
-          required
-        >
+        <input type="file" id="payment-proof" accept="image/*" required>
 
         <p class="muted">
-          Screenshot WhatsApp khulepachi manually attach garnuhos.
+          WhatsApp khulepachi payment screenshot manually attach garnuhos.
         </p>
 
         <button type="submit" class="btn btn-primary">
@@ -151,7 +115,7 @@
         "Transaction ID: " + transactionId + "\n\n" +
         "Payment screenshot maile attach gareko chu.";
 
-      const whatsappNumber = "977XXXXXXXXXX";
+      const whatsappNumber = "9779704227689";
 
       window.open(
         "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message),
