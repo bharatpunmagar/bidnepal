@@ -2,355 +2,313 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BidNepal - Admin Dashboard</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #f3f5f9;
-      color: #172033;
-    }
-    .container { max-width: 1100px; margin: auto; }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-    h1 { margin: 0; color: #173b75; }
-    .panel {
-      background: white;
-      padding: 22px;
-      border-radius: 12px;
-      box-shadow: 0 3px 15px #0000000c;
-      margin-bottom: 20px;
-    }
-    input, select, textarea, button {
-      font: inherit;
-      padding: 11px;
-      border-radius: 7px;
-    }
-    input, select, textarea {
-      border: 1px solid #ccd3df;
-      width: 100%;
-      margin: 7px 0 12px;
-    }
-    button {
-      border: 0;
-      background: #174a91;
-      color: white;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    .logout { background: #b42318; }
-    .login { max-width: 420px; margin: 70px auto; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
-      gap: 12px;
-    }
-    .stat {
-      padding: 17px;
-      background: #edf3ff;
-      border-radius: 9px;
-    }
-    .stat strong { display: block; font-size: 25px; margin-top: 8px; }
-    .toolbar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .toolbar select { max-width: 220px; }
-    .bid {
-      border: 1px solid #e0e5ed;
-      border-radius: 10px;
-      padding: 16px;
-      margin-top: 13px;
-    }
-    .bid h3 { margin: 0 0 10px; }
-    .muted { color: #687386; font-size: 14px; }
-    .status { font-weight: bold; text-transform: capitalize; }
-    .pending { color: #a15c00; }
-    .confirmed { color: #16803c; }
-    .rejected { color: #b42318; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .approve { background: #16803c; }
-    .reject { background: #b42318; }
-    .message { margin: 12px 0; font-size: 14px; }
-    .hidden { display: none !important; }
-    @media(max-width:600px) {
-      body { padding: 12px; }
-      .panel { padding: 16px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BidNepal Admin Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;font-family:Arial,sans-serif;background:#f3f5f9;color:#172033}
+.container{max-width:1100px;margin:auto}
+.panel{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 15px #0000000c}
+h1{color:#173b75}
+input,select,textarea,button{font:inherit;padding:11px;border-radius:7px}
+input,select,textarea{width:100%;border:1px solid #ccd3df;margin:7px 0 12px}
+button{border:0;background:#174a91;color:white;cursor:pointer;font-weight:bold}
+button:disabled{opacity:.5}
+.hidden{display:none!important}
+.login{max-width:420px;margin:70px auto}
+header,.toolbar,.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between}
+.toolbar h2{margin-right:auto}
+.logout,.reject{background:#b42318}
+.approve{background:#16803c}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#edf3ff;padding:16px;border-radius:9px}
+.stat strong{display:block;font-size:25px;margin-top:8px}
+.bid{border:1px solid #e0e5ed;border-radius:10px;padding:16px;margin-top:13px}
+.muted{color:#687386;font-size:14px}
+.status{font-weight:bold;text-transform:capitalize}
+.pending{color:#a15c00}
+.confirmed{color:#16803c}
+.rejected{color:#b42318}
+.proof-image{display:block;max-width:100%;max-height:500px;object-fit:contain;margin-top:12px;border:1px solid #ddd;border-radius:8px}
+.message{font-size:14px}
+@media(max-width:600px){body{padding:10px}.panel{padding:14px}}
+</style>
 </head>
 <body>
 <div class="container">
 
-  <section id="loginPanel" class="panel login">
-    <h1>BidNepal Admin</h1>
-    <p class="muted">Sign in to manage bid submissions.</p>
-    <form id="loginForm">
-      <label for="password">Admin password</label>
-      <input id="password" type="password" required autocomplete="current-password">
-      <button type="submit" id="loginButton">Login</button>
-    </form>
-    <p id="loginMessage" class="message"></p>
-  </section>
+<section id="loginPanel" class="panel login">
+<h1>BidNepal Admin</h1>
+<p class="muted">Sign in to manage bid submissions.</p>
+<form id="loginForm">
+<label>Admin password</label>
+<input id="password" type="password" required autocomplete="current-password">
+<button id="loginButton" type="submit">Login</button>
+</form>
+<p id="loginMessage" class="message"></p>
+</section>
 
-  <section id="dashboard" class="hidden">
-    <header>
-      <div>
-        <h1>Admin Dashboard</h1>
-        <p class="muted">BidNepal management panel</p>
-      </div>
-      <button class="logout" id="logoutButton">Logout</button>
-    </header>
+<section id="dashboard" class="hidden">
+<header>
+<div>
+<h1>Admin Dashboard</h1>
+<p class="muted">BidNepal management panel</p>
+</div>
+<button class="logout" id="logoutButton">Logout</button>
+</header>
 
-    <div class="panel">
-      <h2>Bid Overview</h2>
-      <div class="stats">
-        <div class="stat">Total bids<strong id="totalCount">0</strong></div>
-        <div class="stat">Pending<strong id="pendingCount">0</strong></div>
-        <div class="stat">Confirmed<strong id="confirmedCount">0</strong></div>
-        <div class="stat">Rejected<strong id="rejectedCount">0</strong></div>
-      </div>
-    </div>
+<div class="panel">
+<h2>Bid Overview</h2>
+<div class="stats">
+<div class="stat">Total Bids<strong id="totalCount">0</strong></div>
+<div class="stat">Pending<strong id="pendingCount">0</strong></div>
+<div class="stat">Confirmed<strong id="confirmedCount">0</strong></div>
+<div class="stat">Rejected<strong id="rejectedCount">0</strong></div>
+</div>
+</div>
 
-    <div class="panel">
-      <div class="toolbar">
-        <h2 style="margin-right:auto">Bid Submissions</h2>
-        <select id="statusFilter" aria-label="Filter bids">
-          <option value="all">All bids</option>
-          <option value="pending">Pending</option>
-          <option value="confirmed">Confirmed</option>
-          <option value="rejected">Rejected</option>
-        </select>
-        <button id="refreshButton">Refresh</button>
-      </div>
-      <p id="dashboardMessage" class="message"></p>
-      <div id="bidsList"></div>
-    </div>
-  </section>
+<div class="panel">
+<div class="toolbar">
+<h2>Bid Submissions</h2>
+<select id="statusFilter">
+<option value="all">All bids</option>
+<option value="pending">Pending</option>
+<option value="confirmed">Confirmed</option>
+<option value="rejected">Rejected</option>
+</select>
+<button id="refreshButton">Refresh</button>
+</div>
+<p id="dashboardMessage" class="message"></p>
+<div id="bidsList"></div>
+</div>
+</section>
 </div>
 
 <script>
-const API = "/api/admin/bids";
+const API="/api/admin/bids";
 
-const loginPanel = document.getElementById("loginPanel");
-const dashboard = document.getElementById("dashboard");
-const loginForm = document.getElementById("loginForm");
-const loginMessage = document.getElementById("loginMessage");
-const dashboardMessage = document.getElementById("dashboardMessage");
-const bidsList = document.getElementById("bidsList");
+const $=id=>document.getElementById(id);
+const loginPanel=$("loginPanel");
+const dashboard=$("dashboard");
+const bidsList=$("bidsList");
 
-function showDashboard(show) {
-  loginPanel.classList.toggle("hidden", show);
-  dashboard.classList.toggle("hidden", !show);
+function showDashboard(show){
+ loginPanel.classList.toggle("hidden",show);
+ dashboard.classList.toggle("hidden",!show);
 }
 
-function message(element, text, error = false) {
-  element.textContent = text;
-  element.style.color = error ? "#b42318" : "#16803c";
+function message(element,text,error=false){
+ element.textContent=text;
+ element.style.color=error?"#b42318":"#16803c";
 }
 
-async function apiRequest(method, body = null, query = "") {
-  const options = {
-    method,
-    credentials: "same-origin",
-    headers: {}
-  };
-
-  if (body) {
-    options.headers["Content-Type"] = "application/json";
-    options.body = JSON.stringify(body);
-  }
-
-  const response = await fetch(API + query, options);
-  const data = await response.json().catch(() => ({}));
-
-  if (!response.ok) {
-    throw new Error(data.error || data.message || "Request failed.");
-  }
-
-  return data;
+async function apiRequest(method,body=null,query=""){
+ const options={
+  method,
+  credentials:"same-origin",
+  headers:{}
+ };
+ if(body){
+  options.headers["Content-Type"]="application/json";
+  options.body=JSON.stringify(body);
+ }
+ const response=await fetch(API+query,options);
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(data.error||data.message||"Request failed.");
+ return data;
 }
 
-loginForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const button = document.getElementById("loginButton");
-  button.disabled = true;
-  message(loginMessage, "Signing in...");
-
-  try {
-    await apiRequest("POST", {
-      action: "login",
-      password: document.getElementById("password").value
-    });
-
-    document.getElementById("password").value = "";
-    showDashboard(true);
-    await loadBids();
-  } catch (error) {
-    message(loginMessage, error.message, true);
-  } finally {
-    button.disabled = false;
-  }
+$("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=$("loginButton");
+ button.disabled=true;
+ message($("loginMessage"),"Signing in...");
+ try{
+  await apiRequest("POST",{
+   action:"login",
+   password:$("password").value
+  });
+  $("password").value="";
+  showDashboard(true);
+  await loadBids();
+ }catch(error){
+  message($("loginMessage"),error.message,true);
+ }finally{
+  button.disabled=false;
+ }
 });
 
-async function loadBids() {
-  message(dashboardMessage, "Loading bids...");
-  bidsList.replaceChildren();
+async function loadBids(){
+ message($("dashboardMessage"),"Loading bids...");
+ bidsList.replaceChildren();
 
-  try {
-    const filter = document.getElementById("statusFilter").value;
-    const data = await apiRequest("GET", null, "?status=" + encodeURIComponent(filter));
+ try{
+  const filter=$("statusFilter").value;
+  const data=await apiRequest(
+   "GET",null,"?status="+encodeURIComponent(filter)
+  );
+  const bids=Array.isArray(data.bids)?data.bids:[];
 
-    const bids = Array.isArray(data.bids) ? data.bids : [];
+  $("totalCount").textContent=data.stats?.total??bids.length;
+  $("pendingCount").textContent=data.stats?.pending??"—";
+  $("confirmedCount").textContent=data.stats?.confirmed??"—";
+  $("rejectedCount").textContent=data.stats?.rejected??"—";
 
-    document.getElementById("totalCount").textContent =
-      data.stats?.total ?? bids.length;
-    document.getElementById("pendingCount").textContent =
-      data.stats?.pending ?? "—";
-    document.getElementById("confirmedCount").textContent =
-      data.stats?.confirmed ?? "—";
-    document.getElementById("rejectedCount").textContent =
-      data.stats?.rejected ?? "—";
+  if(!bids.length){
+   message($("dashboardMessage"),"No bids found.");
+   return;
+  }
 
-    if (!bids.length) {
-      message(dashboardMessage, "No bids found.");
-      return;
+  message($("dashboardMessage"),bids.length+" bid(s) loaded.");
+
+  bids.forEach(bid=>{
+   const card=document.createElement("article");
+   card.className="bid";
+
+   const heading=document.createElement("h3");
+   heading.textContent=bid.business_name||"Unnamed business";
+
+   const details=document.createElement("p");
+   details.className="muted";
+   details.textContent=
+    "Bid ID: "+bid.id+
+    " | Amount: Rs. "+Number(bid.bid_amount||0).toLocaleString("en-IN")+
+    " | Date: "+(bid.bid_date||"—");
+
+   const payer=document.createElement("p");
+   payer.textContent="Payer: "+(bid.payer_name||"—");
+
+   const website=document.createElement("p");
+   website.textContent="Website: "+(bid.website||"—");
+
+   const transaction=document.createElement("p");
+   transaction.textContent="Transaction ID: "+(bid.transaction_id||"—");
+
+   const status=document.createElement("p");
+   status.className="status "+(bid.status||"pending");
+   status.textContent="Status: "+(bid.status||"pending");
+
+   const proofButton=document.createElement("button");
+   proofButton.textContent="View Payment Screenshot";
+
+   const proofArea=document.createElement("div");
+   proofArea.className="hidden";
+
+   proofButton.addEventListener("click",()=>{
+    if(!proofArea.classList.contains("hidden")){
+     proofArea.classList.add("hidden");
+     proofArea.replaceChildren();
+     proofButton.textContent="View Payment Screenshot";
+     return;
     }
 
-    message(dashboardMessage, bids.length + " bid(s) loaded.");
+    const image=document.createElement("img");
+    image.className="proof-image";
+    image.alt="Payment proof for bid "+bid.id;
+    image.src="/api/admin/proof?id="+encodeURIComponent(bid.id);
 
-    bids.forEach((bid) => {
-      const card = document.createElement("article");
-      card.className = "bid";
+    image.onerror=()=>{
+     proofArea.textContent="Unable to load screenshot. Check the proof file and server configuration.";
+    };
 
-      const heading = document.createElement("h3");
-      heading.textContent = bid.business_name || "Unnamed business";
+    proofArea.append(image);
+    proofArea.classList.remove("hidden");
+    proofButton.textContent="Hide Payment Screenshot";
+   });
 
-      const details = document.createElement("div");
-      details.className = "muted";
-      details.textContent =
-        "Bid ID: " + bid.id +
-        " | Amount: Rs. " + Number(bid.bid_amount || 0).toLocaleString("en-IN") +
-        " | Date: " + (bid.bid_date || "—");
+   const noteLabel=document.createElement("label");
+   noteLabel.textContent="Admin note";
 
-      const payer = document.createElement("p");
-      payer.textContent = "Payer: " + (bid.payer_name || "—");
+   const note=document.createElement("textarea");
+   note.rows=2;
+   note.maxLength=500;
+   note.placeholder="Optional note...";
+   note.value=bid.admin_note||"";
 
-      const website = document.createElement("p");
-      website.textContent = "Website: " + (bid.website || "—");
+   card.append(
+    heading,details,payer,website,transaction,status,
+    proofButton,proofArea,noteLabel,note
+   );
 
-      const transaction = document.createElement("p");
-      transaction.textContent = "Transaction ID: " + (bid.transaction_id || "—");
+   if(bid.status==="pending"){
+    const actions=document.createElement("div");
+    actions.className="actions";
 
-      const status = document.createElement("p");
-      status.className = "status " + (bid.status || "pending");
-      status.textContent = "Status: " + (bid.status || "pending");
+    const approve=document.createElement("button");
+    approve.className="approve";
+    approve.textContent="Confirm payment";
 
-      const noteLabel = document.createElement("label");
-      noteLabel.textContent = "Admin note";
+    const reject=document.createElement("button");
+    reject.className="reject";
+    reject.textContent="Reject bid";
 
-      const note = document.createElement("textarea");
-      note.rows = 2;
-      note.maxLength = 500;
-      note.placeholder = "Optional note...";
-      note.value = bid.admin_note || "";
+    approve.addEventListener("click",()=>updateBid(
+     bid.id,"confirmed",note.value,approve,reject
+    ));
 
-      card.append(heading, details, payer, website, transaction, status, noteLabel, note);
+    reject.addEventListener("click",()=>updateBid(
+     bid.id,"rejected",note.value,approve,reject
+    ));
 
-      if (bid.status === "pending") {
-        const actions = document.createElement("div");
-        actions.className = "actions";
+    actions.append(approve,reject);
+    card.append(actions);
+   }
 
-        const approve = document.createElement("button");
-        approve.className = "approve";
-        approve.textContent = "Confirm payment";
+   bidsList.append(card);
+  });
 
-        const reject = document.createElement("button");
-        reject.className = "reject";
-        reject.textContent = "Reject bid";
-
-        approve.addEventListener("click", () =>
-          updateBid(bid.id, "confirmed", note.value, approve, reject)
-        );
-        reject.addEventListener("click", () =>
-          updateBid(bid.id, "rejected", note.value, approve, reject)
-        );
-
-        actions.append(approve, reject);
-        card.append(actions);
-      }
-
-      bidsList.append(card);
-    });
-  } catch (error) {
-    message(dashboardMessage, error.message, true);
-
-    if (error.message.toLowerCase().includes("unauthorized")) {
-      showDashboard(false);
-    }
+ }catch(error){
+  message($("dashboardMessage"),error.message,true);
+  if(error.message.toLowerCase().includes("unauthorized")){
+   showDashboard(false);
   }
+ }
 }
 
-async function updateBid(id, status, adminNote, firstButton, secondButton) {
-  if (!confirm("Are you sure you want to mark this bid as " + status + "?")) {
-    return;
-  }
+async function updateBid(id,status,adminNote,firstButton,secondButton){
+ if(!confirm("Are you sure you want to mark this bid as "+status+"?"))return;
 
-  firstButton.disabled = true;
-  secondButton.disabled = true;
+ firstButton.disabled=true;
+ secondButton.disabled=true;
 
-  try {
-    await apiRequest("POST", {
-      action: "update",
-      id,
-      status,
-      admin_note: adminNote
-    });
-
-    message(dashboardMessage, "Bid updated successfully.");
-    await loadBids();
-  } catch (error) {
-    message(dashboardMessage, error.message, true);
-    firstButton.disabled = false;
-    secondButton.disabled = false;
-  }
+ try{
+  await apiRequest("POST",{
+   action:"update",
+   id,
+   status,
+   admin_note:adminNote
+  });
+  message($("dashboardMessage"),"Bid updated successfully.");
+  await loadBids();
+ }catch(error){
+  message($("dashboardMessage"),error.message,true);
+  firstButton.disabled=false;
+  secondButton.disabled=false;
+ }
 }
 
-document.getElementById("refreshButton").addEventListener("click", loadBids);
-document.getElementById("statusFilter").addEventListener("change", loadBids);
+$("refreshButton").addEventListener("click",loadBids);
+$("statusFilter").addEventListener("change",loadBids);
 
-document.getElementById("logoutButton").addEventListener("click", async () => {
-  try {
-    await apiRequest("POST", { action: "logout" });
-  } catch (error) {
-    message(dashboardMessage, error.message, true);
-  }
+$("logoutButton").addEventListener("click",async()=>{
+ try{
+  await apiRequest("POST",{action:"logout"});
+ }catch(error){
+  message($("dashboardMessage"),error.message,true);
+ }
+ showDashboard(false);
+ message($("loginMessage"),"You have been logged out.");
+});
 
+async function checkSession(){
+ try{
+  await loadBids();
+  showDashboard(true);
+ }catch{
   showDashboard(false);
-  message(loginMessage, "You have been logged out.");
-});
-
-async function checkSession() {
-  try {
-    await loadBids();
-    showDashboard(true);
-  } catch {
-    showDashboard(false);
-  }
+ }
 }
 
 checkSession();
