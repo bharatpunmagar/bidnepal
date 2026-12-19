@@ -4,14 +4,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0d0d10">
   <title>Place Your Bid | BIDNEPAL</title>
   <link rel="stylesheet" href="../css/style.css">
+
+  <style>
+    .bid-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .bid-form label {
+      font-weight: bold;
+      margin-top: 8px;
+    }
+
+    .bid-form input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card-light);
+      color: var(--white);
+      font-size: 15px;
+    }
+
+    .bid-form input:focus {
+      outline: 2px solid var(--gold);
+    }
+
+    .bid-form input[type="file"] {
+      font-size: 13px;
+    }
+
+    .bid-form button {
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 15px;
+    }
+
+    .payment-qr {
+      width: 220px;
+      max-width: 100%;
+      display: block;
+      margin: 20px auto;
+      border-radius: 10px;
+      background: white;
+      padding: 8px;
+    }
+
+    .form-message {
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 15px;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+
+    .form-message.success {
+      display: block;
+      color: #1db954;
+      background: rgba(29, 185, 84, 0.1);
+    }
+
+    .form-message.error {
+      display: block;
+      color: #ff7777;
+      background: rgba(255, 70, 70, 0.1);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .required {
+      color: var(--gold);
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
 </head>
+
 <body>
 
   <header class="header">
     <div class="container">
-      <a href="../index.html" class="logo">BID<span>NEPAL</span></a>
+      <a href="../index.html" class="logo">
+        BID<span>NEPAL</span>
+      </a>
       <p>Your Daily Business Spotlight</p>
     </div>
   </header>
@@ -25,62 +111,158 @@
 
     <section class="card">
       <h2>Payment QR</h2>
+
       <p>Talako QR scan garera payment garnuhos.</p>
 
       <img
         src="../assets/images/qr.jpg"
         alt="BIDNEPAL Payment QR"
-        style="width:220px;max-width:100%;display:block;margin:20px auto;"
+        class="payment-qr"
       >
 
-      <p class="muted">Payment garnu agadi amount check garnuhos.</p>
+      <p class="muted">
+        Payment garnu agadi amount ra payment details check garnuhos.
+      </p>
     </section>
 
     <section class="card">
+
       <h2>Bid Details</h2>
 
-      <form id="bid-form">
+      <p class="muted">
+        Sabai required details sahi bharera submit garnuhos.
+      </p>
 
-        <label for="display-name">Tapai ko naam</label>
-        <input type="text" id="display-name" required>
+      <form id="bid-form" class="bid-form" enctype="multipart/form-data">
 
-        <label for="business-name">Business / Brand Name</label>
-        <input type="text" id="business-name" required>
+        <label for="display-name">
+          Tapai ko naam <span class="required">*</span>
+        </label>
 
-        <label for="website">Website URL</label>
-        <input type="url" id="website" placeholder="https://example.com" required>
+        <input
+          type="text"
+          id="display-name"
+          name="display_name"
+          placeholder="Your full name"
+          maxlength="100"
+          autocomplete="name"
+          required
+        >
 
-        <label for="bid-amount">Bid Amount (Rs.)</label>
-        <input type="number" id="bid-amount" min="1" required>
+        <label for="business-name">
+          Business / Brand Name <span class="required">*</span>
+        </label>
 
-        <label for="payer-name">Payment gareko naam</label>
-        <input type="text" id="payer-name" required>
+        <input
+          type="text"
+          id="business-name"
+          name="business_name"
+          placeholder="Your business name"
+          maxlength="120"
+          required
+        >
 
-        <label for="transaction-id">Transaction ID</label>
-        <input type="text" id="transaction-id" required>
+        <label for="website">
+          Website URL <span class="required">*</span>
+        </label>
 
-        <label for="payment-proof">Payment Screenshot</label>
-        <input type="file" id="payment-proof" accept="image/*" required>
+        <input
+          type="url"
+          id="website"
+          name="website"
+          placeholder="https://example.com"
+          maxlength="255"
+          required
+        >
+
+        <label for="bid-amount">
+          Bid Amount (Rs.) <span class="required">*</span>
+        </label>
+
+        <input
+          type="number"
+          id="bid-amount"
+          name="bid_amount"
+          placeholder="Enter bid amount"
+          min="1"
+          max="100000000"
+          step="1"
+          required
+        >
+
+        <label for="payer-name">
+          Payment gareko naam <span class="required">*</span>
+        </label>
+
+        <input
+          type="text"
+          id="payer-name"
+          name="payer_name"
+          placeholder="Name shown in payment"
+          maxlength="100"
+          required
+        >
+
+        <label for="transaction-id">
+          Transaction ID <span class="required">*</span>
+        </label>
+
+        <input
+          type="text"
+          id="transaction-id"
+          name="transaction_id"
+          placeholder="Enter transaction ID"
+          maxlength="150"
+          required
+        >
+
+        <label for="payment-proof">
+          Payment Screenshot <span class="required">*</span>
+        </label>
+
+        <input
+          type="file"
+          id="payment-proof"
+          name="payment_proof"
+          accept="image/jpeg,image/png,image/webp"
+          required
+        >
 
         <p class="muted">
-          WhatsApp khulepachi screenshot manually attach garnuhos.
+          JPG, PNG वा WebP image मात्र। Maximum size 5 MB।
         </p>
 
-        <button type="submit" class="btn btn-primary">
-          WhatsApp ma Bid Pathaunuhos
+        <button
+          type="submit"
+          id="submit-button"
+          class="btn btn-primary"
+        >
+          Submit Bid
         </button>
 
+        <div
+          id="form-message"
+          class="form-message"
+          role="status"
+          aria-live="polite"
+        ></div>
+
       </form>
+
     </section>
 
     <section class="card">
+
       <h3>Important Information</h3>
+
       <ul>
-        <li>Payment verify bhayepachi matra bid confirm huncha.</li>
-        <li>Leaderboard ma Business / Brand Name matra dekhincha.</li>
-        <li>Personal details public dekhaine chaina.</li>
-        <li>Payment screenshot WhatsApp ma attach garnuparcha.</li>
+        <li>Bid submit गरेपछि verification को लागि Pending हुन्छ।</li>
+        <li>Admin ले payment verify गरेपछि मात्र Bid Confirm हुन्छ।</li>
+        <li>Confirmed Business मात्र Leaderboard मा देखाइनेछ।</li>
+        <li>Personal details सार्वजनिक गरिने छैन।</li>
+        <li>गलत payment details दिएमा Bid Reject हुन सक्छ।</li>
       </ul>
+
     </section>
 
   </main>
@@ -93,31 +275,99 @@
   </nav>
 
   <script>
-    document.getElementById("bid-form").addEventListener("submit", function(event) {
+    const bidForm = document.getElementById("bid-form");
+    const submitButton = document.getElementById("submit-button");
+    const formMessage = document.getElementById("form-message");
+    const paymentProof = document.getElementById("payment-proof");
+
+    function showMessage(message, type) {
+      formMessage.textContent = message;
+      formMessage.className = "form-message " + type;
+    }
+
+    bidForm.addEventListener("submit", async function(event) {
       event.preventDefault();
 
-      const displayName = document.getElementById("display-name").value;
-      const businessName = document.getElementById("business-name").value;
-      const website = document.getElementById("website").value;
-      const amount = document.getElementById("bid-amount").value;
-      const payerName = document.getElementById("payer-name").value;
-      const transactionId = document.getElementById("transaction-id").value;
+      const file = paymentProof.files[0];
 
-      const message =
-        "BIDNEPAL - New Bid\n\n" +
-        "Name: " + displayName + "\n" +
-        "Business: " + businessName + "\n" +
-        "Website: " + website + "\n" +
-        "Bid: Rs. " + amount + "\n" +
-        "Payer Name: " + payerName + "\n" +
-        "Transaction ID: " + transactionId;
+      if (!file) {
+        showMessage("Payment screenshot upload garnuhos.", "error");
+        return;
+      }
 
-      const whatsappNumber = "9779704227689";
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+      ];
 
-      window.open(
-        "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message),
-        "_blank"
+      if (!allowedTypes.includes(file.type)) {
+        showMessage("JPG, PNG वा WebP image matra upload garnuhos.", "error");
+        return;
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        showMessage("Image 5 MB bhanda sano hunuparcha.", "error");
+        return;
+      }
+
+      const amount = Number(
+        document.getElementById("bid-amount").value
       );
+
+      if (!Number.isSafeInteger(amount) || amount < 1) {
+        showMessage("Valid bid amount halnuhos.", "error");
+        return;
+      }
+
+      const websiteInput = document.getElementById("website");
+
+      try {
+        const websiteURL = new URL(websiteInput.value);
+
+        if (!["http:", "https:"].includes(websiteURL.protocol)) {
+          throw new Error("Invalid website");
+        }
+      } catch {
+        showMessage("Valid website URL halnuhos.", "error");
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+
+      try {
+        const formData = new FormData(bidForm);
+
+        const response = await fetch("/api/bids", {
+          method: "POST",
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            result.error || "Bid submit huna sakena."
+          );
+        }
+
+        showMessage(
+          "Your Bid has been submitted for verification. Thank you!",
+          "success"
+        );
+
+        bidForm.reset();
+
+      } catch (error) {
+        showMessage(
+          error.message || "Server sanga connect huna sakena. Pachi feri try garnuhos.",
+          "error"
+        );
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Bid";
+      }
     });
   </script>
 
