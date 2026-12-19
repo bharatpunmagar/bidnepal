@@ -1,158 +1,117 @@
 
 <!DOCTYPE html>
-<html lang="ne">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d0d10">
-  <meta name="description" content="BidNepal - Your Daily Business Spotlight">
-  <title>BidNepal | Daily Business Spotlight</title>
+  <title>BidNepal - Live Bidding</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-  <header class="site-header">
-    <a href="index.html" class="brand">
-      <span class="brand-icon">♛</span>
-      <span>BIDNEPAL</span>
-    </a>
-
-    <span class="live-badge">● LIVE BIDDING</span>
+  <header class="header">
+    <div class="logo">BIDNEPAL</div>
+    <span class="live">● LIVE BIDDING</span>
   </header>
 
   <main>
-
     <section class="hero">
-      <p class="eyebrow">YOUR DAILY BUSINESS SPOTLIGHT</p>
-      <h1>नेपालको Daily<br><span>Business Auction</span></h1>
-      <p class="hero-description">
-        Din ko top bidder ko business website ko #1 ma 24 ghanta feature huncha.
-      </p>
-      <a href="pages/bid.html" class="btn btn-gold">
-        Aaja bid garnuhos →
-      </a>
+      <p class="eyebrow">WELCOME TO BIDNEPAL</p>
+      <h1>Discover. Bid. Become a Champion.</h1>
+      <p>नेपालका व्यवसायहरूका लागि डिजिटल बिडिङ प्लेटफर्म।</p>
+      <a href="pages/bid.html" class="btn">Start Bidding</a>
     </section>
 
-    <section class="winner-section">
-      <div class="section-heading">
-        <span class="eyebrow">CURRENT CHAMPION</span>
-        <span class="winner-badge">♛ DIN KO #1</span>
-      </div>
-
-      <div class="winner-card">
-        <div class="winner-logo">🏆</div>
-        <h2 id="top-business">Winner chhaina</h2>
-        <p class="muted">Current highest confirmed bid</p>
-        <div class="winner-amount" id="top-amount">Rs 0</div>
-        <a href="pages/bid.html" class="btn btn-outline">
-          Yo bid lai beat garnuhos
-        </a>
-      </div>
+    <section class="winner">
+      <p class="eyebrow">CURRENT CHAMPION</p>
+      <h2 id="top-business">No Champion Yet</h2>
+      <p id="top-amount">Rs. 0</p>
     </section>
 
-    <section class="countdown-section">
+    <section class="daily">
       <p class="eyebrow">DAILY AUCTION RESET</p>
-      <h2>Reset samma</h2>
-      <div id="countdown" class="countdown">00:00:00</div>
-      <p class="muted">Every night at 12:00 AM · Nepal Time</p>
+      <h2>Next Reset In</h2>
+      <div id="countdown" class="daily-timer">00:00:00</div>
     </section>
 
-    <!-- 91 DAYS SECRET SURPRISE -->
-    <section class="surprise-section">
+    <!-- NEW YEAR SURPRISE COUNTDOWN -->
+    <section class="surprise-section" id="surprise-section">
       <div class="surprise-icon">🎁</div>
-      <p class="eyebrow">A SPECIAL MOMENT IS COMING</p>
+      <p class="eyebrow">A SPECIAL NEW YEAR SURPRISE</p>
+
       <h2>Something Big Is Coming!</h2>
 
       <p class="surprise-description">
         BidNepal is preparing something special for everyone.
-        Stay tuned and be part of the journey.
+        Stay tuned. The surprise will be revealed automatically
+        when Nepali New Year begins!
       </p>
 
-      <div class="surprise-timer">
+      <div class="surprise-timer" id="surprise-timer">
         <div class="timer-box">
-          <strong id="surprise-days">91</strong>
+          <strong id="surprise-days">000</strong>
           <span>DAYS</span>
         </div>
-
         <div class="timer-box">
           <strong id="surprise-hours">00</strong>
           <span>HOURS</span>
         </div>
-
         <div class="timer-box">
           <strong id="surprise-minutes">00</strong>
           <span>MINUTES</span>
         </div>
-
         <div class="timer-box">
           <strong id="surprise-seconds">00</strong>
           <span>SECONDS</span>
         </div>
       </div>
 
-      <p class="surprise-date">20 MARCH 2027</p>
+      <p class="surprise-date">14 APRIL 2027 · 00:00 NPT</p>
 
       <p id="surprise-message" class="surprise-message" aria-live="polite">
         🤫 The surprise is still a secret!
       </p>
     </section>
-    <!-- END SECRET SURPRISE -->
 
-    <section class="leaderboard-section">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">TOP BIDDERS</p>
-          <h2>Leaderboard</h2>
-        </div>
-        <span class="live-badge">LIVE</span>
-      </div>
-
-      <div class="leaderboard-card">
-        <div class="leaderboard-header">
-          <span>RANK / BUSINESS</span>
-          <span>AMOUNT</span>
-        </div>
-        <div id="leaderboard-list">
-          <p class="empty-state">Leaderboard load hudai cha...</p>
-        </div>
-      </div>
-
-      <a href="pages/bid.html" class="btn btn-gold btn-full">
-        Bid garnuhos →
-      </a>
+    <!-- ACTUAL REVEAL CONTENT -->
+    <section id="surprise-reveal" class="surprise-reveal" hidden>
+      <div class="surprise-icon">🎉</div>
+      <p class="eyebrow">HAPPY NEPALI NEW YEAR 2084</p>
+      <h2>The Surprise Is Here!</h2>
+      <p>
+        नयाँ वर्ष २०८४ को हार्दिक मंगलमय शुभकामना!
+        BidNepal परिवारको तर्फबाट सबैलाई नयाँ वर्षको शुभकामना।
+      </p>
+      <h3>🎁 A New Beginning for BidNepal!</h3>
+      <p>
+        Thank you for being part of our journey.
+        Let's build something amazing together.
+      </p>
     </section>
 
-    <section class="cta-section">
-      <h2>Aafno business lai Nepal ko #1 banaunuhos.</h2>
-      <p class="muted">Bid garnuhos, win garnuhos, feature paunuhos.</p>
-      <a href="pages/bid.html" class="btn btn-gold">
-        Start Bidding
-      </a>
+    <section class="leaderboard">
+      <p class="eyebrow">TOP BIDDERS</p>
+      <h2>Leaderboard</h2>
+      <div id="leaderboard-list"></div>
     </section>
 
+    <section class="cta">
+      <h2>Ready to Make Your Move?</h2>
+      <p>Join BidNepal and take your chance.</p>
+      <a href="pages/bid.html" class="btn">Explore Bidding</a>
+    </section>
   </main>
 
-  <footer class="site-footer">
-    <strong>BIDNEPAL</strong>
-    <p>Your Daily Business Spotlight</p>
-
-    <div class="footer-links">
-      <a href="pages/rules.html">Rules</a>
-      <a href="pages/hall-of-fame.html">Hall of Fame</a>
-    </div>
-
-    <p class="copyright">© 2026 BidNepal. All rights reserved.</p>
+  <footer>
+    <p>© 2026 BidNepal. All rights reserved.</p>
   </footer>
 
   <nav class="bottom-nav">
-    <a href="index.html" class="active">⌂<span>Home</span></a>
-    <a href="pages/bid.html">♧<span>Bid</span></a>
-    <a href="pages/hall-of-fame.html">♛<span>Winners</span></a>
-    <a href="pages/rules.html">☷<span>Rules</span></a>
+    <a href="index.html">Home</a>
+    <a href="pages/bid.html">Bid</a>
   </nav>
 
   <script src="js/app.js"></script>
-
 </body>
 </html>
